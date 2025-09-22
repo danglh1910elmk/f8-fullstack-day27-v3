@@ -88,6 +88,8 @@
                     "Liên hệ với chúng tôi: Email: contact@example.com, Phone: 0123456789",
             };
 
+            const pageNames = Object.keys(contents); // ['home', 'about', 'services', 'contact']
+
             function loadContent(pageName) {
                 content.textContent = contents[pageName] ?? "Hello!";
                 historyLengthElement.textContent = `History Length: ${window.history.length}`;
@@ -100,26 +102,18 @@
                 loadContent(pageName);
             }
 
-            const pathName = location.pathname;
+            // add event listener for each pageItem
+            pageNames.forEach((pageName) => {
+                const pageElement = $(`#${pageName}-page`);
 
-            homePage.addEventListener("click", () => {
-                history.pushState({ page: "home" }, null, `?page=home`);
-                loadContent("home");
-            });
-
-            aboutPage.addEventListener("click", () => {
-                history.pushState({ page: "about" }, null, `?page=about`);
-                loadContent("about");
-            });
-
-            servicesPage.addEventListener("click", () => {
-                history.pushState({ page: "services" }, null, `?page=services`);
-                loadContent("services");
-            });
-
-            contactPage.addEventListener("click", () => {
-                history.pushState({ page: "contact" }, null, `?page=contact`);
-                loadContent("contact");
+                pageElement.addEventListener("click", () => {
+                    history.pushState(
+                        { page: pageName },
+                        null,
+                        `?page=${pageName}`
+                    );
+                    loadContent(pageName);
+                });
             });
 
             // lắng nghe khi user click back/forward
